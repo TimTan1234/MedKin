@@ -1,0 +1,8 @@
+tunnel: REPLACE_WITH_TUNNEL_UUID
+credentials-file: /absolute/path/to/REPLACE_WITH_TUNNEL_UUID.json
+
+ingress:
+  - hostname: medkin.example.com
+    path: ^/webhook/whatsapp$
+    service: http://127.0.0.1:8000
+  - service: http_status:404
