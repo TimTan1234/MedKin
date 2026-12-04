@@ -1,0 +1,38 @@
+family-health-assistant/
+├── docker-compose.yml
+├── Dockerfile
+├── .env.example
+├── requirements.txt
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── DATABASE.md
+│   └── PROMPTS_AND_TOOLS.md
+├── PLAN.md
+├── data/                         # 挂载卷（加入 .gitignore）
+│   ├── health.db                 # SQLite 数据库
+│   └── files/                    # 原始体检图片与 PDF
+├── app/
+│   ├── main.py                   # FastAPI 入口与生命周期管理
+│   ├── config.py                 # Pydantic Settings 配置读取
+│   ├── db/
+│   │   ├── database.py           # aiosqlite 连接池与 WAL 初始化
+│   │   ├── schema.sql            # 建表语句
+│   │   └── repositories.py       # CRUD 与历史趋势查询封装
+│   ├── adapters/
+│   │   ├── base.py               # MessagingAdapter 抽象基类
+│   │   ├── whatsapp_cloud.py     # Meta Official Cloud API 实现
+│   │   └── mock_cli.py           # 本地 HTTP/CLI 调试适配器（开发测试用）
+│   ├── services/
+│   │   ├── guardrail.py          # Layer 0 危急症状硬规则拦截
+│   │   ├── asr_service.py        # faster-whisper CPU 懒加载封装
+│   │   ├── media_buffer.py       # 10秒多图防抖缓冲 + PyMuPDF 拆页
+│   │   ├── cloud_chat.py         # 云端对话层 + Tool Calling 执行循环
+│   │   ├── local_medgemma.py     # 本地 Ollama MedGemma 2 串行队列与解析
+│   │   └── tools.py              # 提供给 LLM 的具体业务工具函数
+│   └── prompts/
+│       ├── chat_system.py
+│       └── medgemma_extract.py
+└── tests/
+    ├── test_guardrail.py
+    ├── test_db.py
+    └── test_media_buffer.py
